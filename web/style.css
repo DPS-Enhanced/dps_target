@@ -1,0 +1,113 @@
+/*
+  The DPS target. Small and quiet on purpose: the game stays the star.
+
+  - A plain dot. It opens into a thin ring when there is something to use.
+  - Options are white words with a soft shadow. No boxes, no pictures, no glow.
+  - Orange appears in one place only: the option the mouse is on.
+  - Nothing is loaded from the internet.
+*/
+
+:root {
+  --ink: rgba(8, 14, 24, 0.85);
+  --quiet: rgba(242, 234, 217, 0.78);
+  --full: #ffffff;
+  /* The shared DPS orange when dps_lib's sheet is loaded, and the same orange when it is not. */
+  --accent: var(--dps-accent, #ff7a45);
+}
+
+body {
+  visibility: hidden;
+  user-select: none;
+  white-space: nowrap;
+  margin: 0;
+  overflow: hidden;
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+}
+
+p {
+  margin: 0;
+}
+
+/* The dot */
+
+#dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--quiet);
+  box-shadow: 0 0 0 1px var(--ink);
+  transition: width 120ms ease, height 120ms ease, margin 120ms ease, background 120ms ease;
+}
+
+#dot.on-target {
+  width: 13px;
+  height: 13px;
+  margin: -6.5px 0 0 -6.5px;
+  background: transparent;
+  border: 1.5px solid var(--full);
+  box-shadow: 0 0 0 1px var(--ink), inset 0 0 0 1px var(--ink);
+}
+
+/* The options */
+
+#options-wrapper {
+  position: absolute;
+  top: calc(50% - 11px);
+  left: calc(50% + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.option-container {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 22px;
+  padding: 0 10px 0 0;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 2px var(--ink), 0 0 6px var(--ink);
+  cursor: pointer;
+  transition: color 90ms ease;
+}
+
+.option-icon {
+  width: 16px;
+  font-size: 12px;
+  text-align: center;
+  color: inherit;
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 1px var(--ink));
+}
+
+.option-label {
+  border-bottom: 1.5px solid transparent;
+  line-height: 19px;
+  transition: border-color 90ms ease;
+}
+
+.option-container:hover {
+  color: var(--full);
+}
+
+.option-container:hover .option-label {
+  border-bottom-color: var(--accent);
+}
+
+.option-container:hover .option-icon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

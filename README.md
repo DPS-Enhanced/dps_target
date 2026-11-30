@@ -1,0 +1,83 @@
+# ox_target, the DPS build
+
+This is [ox_target](https://github.com/overextended/ox_target) by Overextended, with a small,
+quiet look. It is for FiveM for GTAV Enhanced.
+
+## What it is
+
+Hold **Left Alt**. A small dot appears in the middle of the screen. Point it at something you
+can use, such as a car, a door or a shop clerk, and the things you can do appear beside it.
+
+Most target menus are loud: a big eye, glowing boxes, pictures. This one stays out of the way.
+The game is the star.
+
+## The look
+
+- **A plain dot.** It opens into a thin ring when there is something to use.
+- **Options are plain words** with a soft shadow. No boxes, no pictures, no glow.
+- **One thin orange line** appears under the option the mouse is on. That is the only colour.
+- Nothing is loaded from the internet. The icon set ships inside the resource.
+
+It is part of the
+[DPS look](https://github.com/DPS-Enhanced/dps-enhanced/blob/main/docs/design-language.md).
+Prompts that sit still are pills. The target sits over whatever you are looking at, so it carries
+the least.
+
+## What is changed, and what is not
+
+**Only the four page files are changed:** `web/index.html`, `web/style.css`, `web/js/main.js` and
+`web/js/createOptions.js`.
+
+**Every Lua file is exactly as Overextended wrote it,** from release 1.18.1. So every script that
+adds a target option works with no change.
+
+## One safety fix
+
+In stock ox_target an option's label is put on the page as markup. A label can carry a player's
+name, so a crafted name could put markup on another player's screen.
+
+Here a label is always written as plain text. An icon name and an icon colour are checked
+against a plain pattern, and anything else is dropped.
+
+A script that used markup inside a label, for example for bold text, will show it as plain
+characters.
+
+## Colours
+
+If [dps_lib](https://github.com/DPS-Enhanced/dps_lib) is running, the orange comes from its
+shared sheet. If it is not, the same orange is used. The look is the same either way.
+
+To change the look, edit `web/style.css`. The four colours are at the top.
+
+## Requirements
+
+- [ox_lib](https://github.com/overextended/ox_lib)
+
+The folder is named `ox_target`, so every script that depends on it still starts. Do not run it
+beside another ox_target.
+
+## Install
+
+It comes with the pack. Put the folder in your resources as `ox_target` and `ensure ox_target`.
+There is nothing to build.
+
+## What is planned
+
+- Number keys to pick an option, so the mouse does not have to travel.
+- A small title that says what you are looking at.
+- A dim line that says why, when something cannot be used. Today a locked car shows no menu at
+  all and gives no reason.
+- Bringing it up to the newest ox_target release.
+
+## Known limits
+
+- **The look is proven in game.** It was used at a shop and on vehicles on the DPS test server.
+- A locked vehicle shows no options. That is how stock ox_target behaves.
+- It is on release 1.18.1. The newest is later.
+
+## Credit and licence
+
+ox_target is by [Overextended](https://github.com/overextended). This build keeps its licence,
+GPL-3.0. See `LICENSE`.
+
+The icon set is Font Awesome Free. Its licence is in `web/vendor/fontawesome/LICENSE.txt`.
