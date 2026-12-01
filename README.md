@@ -1,7 +1,23 @@
-# ox_target, the DPS build
+# dps_target
 
-This is [ox_target](https://github.com/overextended/ox_target) by Overextended, with a small,
-quiet look. It is for FiveM for GTAV Enhanced.
+The DPS target eye, for FiveM for GTAV Enhanced. It is built on
+[ox_target](https://github.com/overextended/ox_target) by Overextended, release 1.18.1, with a
+small, quiet look.
+
+## It answers to the name ox_target
+
+Every script asks for this resource by the name `ox_target`:
+
+```lua
+exports.ox_target:addBoxZone({ ... })
+```
+
+`dps_target` answers to that name, and to the older `qtarget`. **No script needs a change.**
+
+**Do not also run a resource that is really called `ox_target`.** Take that folder out of your
+resources, put `dps_target` in, and write `ensure dps_target` where `ensure ox_target` was.
+
+It needs [dps_lib](https://github.com/DPS-Enhanced/dps_lib), which answers to `ox_lib`.
 
 ## What it is
 
@@ -25,11 +41,22 @@ the least.
 
 ## What is changed, and what is not
 
-**Only the four page files are changed:** `web/index.html`, `web/style.css`, `web/js/main.js` and
-`web/js/createOptions.js`.
+**The four page files are changed** for the look: `web/index.html`, `web/style.css`,
+`web/js/main.js` and `web/js/createOptions.js`.
 
-**Every Lua file is exactly as Overextended wrote it,** from release 1.18.1. So every script that
-adds a target option works with no change.
+**Two other files are changed** so it can carry its own name:
+
+- `fxmanifest.lua`: the name, and `provide 'ox_target'`.
+- `client/api.lua`: each function is also offered under the name `ox_target`. The server's
+  `provide` covers starting a resource and finding its files, but not one resource calling
+  another's function, so this file does that part. ox_target already did the same thing for
+  the name `qtarget`.
+
+**Every other Lua file is exactly as Overextended wrote it,** from release 1.18.1. So every
+script that adds a target option works with no change.
+
+The manifest's `version` stays at 1.18.1, because other scripts read it to check ox_target is
+new enough. The DPS build's own number is `dps_version`.
 
 ## One safety fix
 

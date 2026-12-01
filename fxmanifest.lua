@@ -6,11 +6,14 @@ lua54 'yes'
 game 'gta5'
 
 -- Resource Information
-name 'ox_target'
-author 'Overextended'
+name 'dps_target'
+author 'DPS Enhanced, built on ox_target by Overextended'
+-- The ox_target release this build is made from. Other resources read this number to check
+-- ox_target is new enough, so it stays. The DPS build's own number is the line under it.
 version '1.18.1'
-repository 'https://github.com/overextended/ox_target'
-description ''
+dps_version '1.0.0'
+repository 'https://github.com/DPS-Enhanced/dps_target'
+description 'The DPS target eye: a small quiet dot and plain words, for FiveM for GTAV Enhanced. Built on ox_target by Overextended.'
 
 -- Manifest
 ui_page 'web/index.html'
@@ -43,5 +46,8 @@ files {
 }
 
 provide 'qtarget'
+-- Every resource asks for this one by the name ox_target. It answers to that name, so none of
+-- them needs a change. Do not also run a resource that is really called ox_target.
+provide 'ox_target'
 
 dependency 'ox_lib'

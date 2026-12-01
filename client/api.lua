@@ -3,10 +3,24 @@
 
 local utils = require 'client.utils'
 
+-- DPS: this resource is called dps_target, and every other resource calls it by the name
+-- ox_target, as exports.ox_target:addBoxZone(...). One resource calls another's function
+-- through an event named for the resource and the function, and the manifest's
+-- `provide 'ox_target'` does not cover those. So each function is also offered on the event a
+-- caller of ox_target fires. client/compat/qtarget.lua does the same for the name qtarget.
+local ANSWERS_TO <const> = 'ox_target'
+local answersToOwnName <const> = GetCurrentResourceName() == ANSWERS_TO
+
 local api = setmetatable({}, {
     __newindex = function(self, index, value)
         rawset(self, index, value)
         exports(index, value)
+
+        if not answersToOwnName then
+            AddEventHandler(('__cfx_export_%s_%s'):format(ANSWERS_TO, index), function(setCallback)
+                setCallback(value)
+            end)
+        end
     end
 })
 
