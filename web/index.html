@@ -2,14 +2,15 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
-    <!-- The shared DPS colours and font, served by dps_lib. -->
-    <link rel="stylesheet" href="https://cfx-nui-dps_lib/web/dps.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="dot"></div>
-    <div id="options-wrapper"></div>
+    <!-- What is being looked at, then what can be done to it. -->
+    <div id="eye">
+      <p id="name"></p>
+      <div id="options-wrapper"></div>
+    </div>
     <script defer type="module" src="js/main.js"></script>
   </body>
 </html>

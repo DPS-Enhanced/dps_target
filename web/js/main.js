@@ -3,23 +3,34 @@ import { createOptions } from "./createOptions.js";
 const optionsWrapper = document.getElementById("options-wrapper");
 const body = document.body;
 const dot = document.getElementById("dot");
+const name = document.getElementById("name");
+
+// The name of the thing being looked at is one short line.
+const NAME_MOST = 28;
+
+function clear() {
+  optionsWrapper.textContent = "";
+  name.textContent = "";
+  dot.classList.remove("on-target");
+}
 
 window.addEventListener("message", (event) => {
   switch (event.data.event) {
     case "visible": {
-      optionsWrapper.textContent = "";
+      clear();
       body.style.visibility = event.data.state ? "visible" : "hidden";
-      return dot.classList.remove("on-target");
+      return;
     }
 
     case "leftTarget": {
-      optionsWrapper.textContent = "";
-      return dot.classList.remove("on-target");
+      return clear();
     }
 
     case "setTarget": {
-      optionsWrapper.textContent = "";
+      clear();
       dot.classList.add("on-target");
+      // Plain text, never markup.
+      name.textContent = typeof event.data.name === "string" ? event.data.name.slice(0, NAME_MOST) : "";
 
       if (event.data.options) {
         for (const type in event.data.options) {
