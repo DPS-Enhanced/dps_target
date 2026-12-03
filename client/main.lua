@@ -34,6 +34,23 @@ local mouseButton = GetConvarInt('ox_target:leftClick', 1) == 1 and 24 or 25
 local debug = GetConvarInt('ox_target:debug', 0) == 1
 local vec0 = vec3(0, 0, 0)
 
+local VEHICLE <const> = 2
+
+---What the player is looking at, in words, for the small line above the choices. Only a
+---vehicle has a name the game itself knows, so anything else has no line.
+---@param entity integer
+---@param entityType integer
+---@param model integer | false | nil
+---@return string?
+local function targetName(entity, entityType, model)
+    if entity <= 0 or entityType ~= VEHICLE or not model then return end
+
+    local display = GetDisplayNameFromVehicleModel(model)
+    local label = GetLabelText(display)
+    -- A vehicle the game has no words for answers 'NULL'. Its plain model name is better than nothing.
+    return label ~= 'NULL' and label or display
+end
+
 ---@param option OxTargetOption
 ---@param distance number
 ---@param endCoords vector3
@@ -316,6 +333,7 @@ local function startTargeting()
                     event = 'setTarget',
                     options = options,
                     zones = zones,
+                    name = targetName(entityHit, entityType, entityModel),
                 }, { sort_keys = true }))
             end
 
