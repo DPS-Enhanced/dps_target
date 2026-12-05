@@ -486,21 +486,22 @@ function options_mt:set(entity, _type, model)
 end
 
 ---@type OxTargetOption[]
-local global = {}
+-- Named globalOptions, not global: "global" is a reserved word from Lua 5.5 on.
+local globalOptions = {}
 
 ---@param options OxTargetOption | OxTargetOption[]
 function api.addGlobalOption(options)
-    addTarget(global, options, GetInvokingResource())
+    addTarget(globalOptions, options, GetInvokingResource())
 end
 
 ---@param options string | string[]
 function api.removeGlobalOption(options)
-    removeTarget(global, options, GetInvokingResource())
+    removeTarget(globalOptions, options, GetInvokingResource())
 end
 
 ---@class OxTargetOptions
 local options = setmetatable({
-    __global = global
+    __global = globalOptions
 }, options_mt)
 
 ---@param entity? number
@@ -511,14 +512,14 @@ function api.getTargetOptions(entity, _type, model)
 
     if IsPedAPlayer(entity) then
         return {
-            global = players,
+            ['global'] = players, -- the key keeps its name; written this way for Lua 5.5
         }
     end
 
     local netId = NetworkGetEntityIsNetworked(entity) and NetworkGetNetworkIdFromEntity(entity)
 
     return {
-        global = _type == 1 and peds or _type == 2 and vehicles or objects,
+        ['global'] = _type == 1 and peds or _type == 2 and vehicles or objects,
         model = models[model],
         entity = netId and entities[netId] or nil,
         localEntity = localEntities[entity],
