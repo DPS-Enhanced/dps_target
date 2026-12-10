@@ -29,10 +29,20 @@ The game is the star.
 
 ## The look
 
-- **A plain dot.** It opens into a thin ring when there is something to use.
-- **Options are plain words** with a soft shadow. No boxes, no pictures, no glow.
-- **One thin orange line** appears under the option the mouse is on. That is the only colour.
-- Nothing is loaded from the internet. The icon set ships inside the resource.
+- **A plain dot.** It lights up cream with an orange ring when there is something to use.
+- **The choices are a small stack of cards** beside the dot: dark haze, slanted capitals, a thin
+  orange edge. Words only. An icon a script sends is not drawn.
+- **A vehicle's name** sits over the cards as one short line.
+- **The card the mouse is on lights up cream.** That is the one that will be used.
+- **A tag** at the end of a card is a cost or a state, such as `$42`. A script adds it with
+  `tag = '$42'` on the option.
+- Nothing is loaded from the internet.
+
+The pictures are from the page in a browser, not the game.
+
+| Nothing to use | Something to use | The mouse on a choice |
+|---|---|---|
+| ![The plain dot](docs/eye-dot.png) | ![The dot lit, with three choices](docs/eye-options.png) | ![A choice in focus, with a tag](docs/eye-hover.png) |
 
 It is part of the
 [DPS look](https://github.com/DPS-Enhanced/dps-enhanced/blob/main/docs/design-language.md).
@@ -91,7 +101,7 @@ There is nothing to build.
 ## What is planned
 
 - Number keys to pick an option, so the mouse does not have to travel.
-- A small title that says what you are looking at.
+- A title for things other than vehicles. Today only a vehicle shows its name.
 - A dim line that says why, when something cannot be used. Today a locked car shows no menu at
   all and gives no reason.
 - Bringing it up to the newest ox_target release.
