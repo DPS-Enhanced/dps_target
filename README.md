@@ -12,7 +12,20 @@ Every script asks for this resource by the name `ox_target`:
 exports.ox_target:addBoxZone({ ... })
 ```
 
-`dps_target` answers to that name, and to the older `qtarget`. **No script needs a change.**
+`dps_target` answers to that name, and to the older `qtarget` and `qb-target`. **No script
+needs a change.**
+
+A script written for `qb-target` works as it is:
+
+```lua
+exports['qb-target']:AddTargetModel(models, { options = { ... }, distance = 2.5 })
+```
+
+The `qb-target` calls it answers: `AddBoxZone`, `AddPolyZone`, `AddCircleZone`, `RemoveZone`,
+`AddTargetBone`, `RemoveTargetBone`, `AddTargetEntity`, `RemoveTargetEntity`, `AddTargetModel`,
+`RemoveTargetModel`, `AddGlobalPed`, `AddGlobalVehicle`, `AddGlobalObject`, `AddGlobalPlayer`
+and their `Remove` forms, `AllowTargeting` and `IsTargetActive`. **Do not also run a resource
+that is really called `qb-target`.**
 
 **Do not also run a resource that is really called `ox_target`.** Take that folder out of your
 resources, put `dps_target` in, and write `ensure dps_target` where `ensure ox_target` was.
@@ -54,9 +67,12 @@ the least.
 **The four page files are changed** for the look: `web/index.html`, `web/style.css`,
 `web/js/main.js` and `web/js/createOptions.js`.
 
-**Two other files are changed** so it can carry its own name:
+**Three other files are changed** so it can carry its own name and answer to the others:
 
-- `fxmanifest.lua`: the name, and `provide 'ox_target'`.
+- `fxmanifest.lua`: the name, `provide 'ox_target'` and `provide 'qb-target'`.
+- `client/compat/qtarget.lua`: the `qtarget` calls are also answered under the name
+  `qb-target`, with the few calls only `qb-target` has added at the end. A `gang` on an option
+  is read the same way as a `job`.
 - `client/api.lua`: each function is also offered under the name `ox_target`. The server's
   `provide` covers starting a resource and finding its files, but not one resource calling
   another's function, so this file does that part. ox_target already did the same thing for

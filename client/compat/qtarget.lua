@@ -1,7 +1,13 @@
+-- The same calls are answered under both names. qb-target uses the qtarget calls, plus a few
+-- names of its own that are added at the end of this file.
+local names = { 'qtarget', 'qb-target' }
+
 local function exportHandler(exportName, func)
-    AddEventHandler(('__cfx_export_qtarget_%s'):format(exportName), function(setCB)
-        setCB(func)
-    end)
+    for i = 1, #names do
+        AddEventHandler(('__cfx_export_%s_%s'):format(names[i], exportName), function(setCB)
+            setCB(func)
+        end)
+    end
 end
 
 ---@param options table
@@ -26,7 +32,7 @@ local function convert(options)
         v.onSelect = v.action
         v.distance = v.distance or distance
         v.name = v.name or v.label
-        v.groups = v.job
+        v.groups = v.job or v.gang
         v.items = v.item or v.required_item
 
         if v.event and v.type and v.type ~= 'client' then
@@ -42,6 +48,7 @@ local function convert(options)
 
         v.action = nil
         v.job = nil
+        v.gang = nil
         v.item = nil
         v.required_item = nil
         v.qtarget = true
@@ -190,4 +197,50 @@ end)
 
 exportHandler('RemovePlayer', function(labels)
     api.removeGlobalPlayer(labels)
+end)
+
+-- Names only qb-target has.
+
+exportHandler('RemoveTargetBone', function(_, labels)
+    api.removeGlobalVehicle(labels)
+end)
+
+exportHandler('AddGlobalPed', function(options)
+    api.addGlobalPed(convert(options))
+end)
+
+exportHandler('RemoveGlobalPed', function(labels)
+    api.removeGlobalPed(labels)
+end)
+
+exportHandler('AddGlobalVehicle', function(options)
+    api.addGlobalVehicle(convert(options))
+end)
+
+exportHandler('RemoveGlobalVehicle', function(labels)
+    api.removeGlobalVehicle(labels)
+end)
+
+exportHandler('AddGlobalObject', function(options)
+    api.addGlobalObject(convert(options))
+end)
+
+exportHandler('RemoveGlobalObject', function(labels)
+    api.removeGlobalObject(labels)
+end)
+
+exportHandler('AddGlobalPlayer', function(options)
+    api.addGlobalPlayer(convert(options))
+end)
+
+exportHandler('RemoveGlobalPlayer', function(labels)
+    api.removeGlobalPlayer(labels)
+end)
+
+exportHandler('AllowTargeting', function(allow)
+    api.disableTargeting(not allow)
+end)
+
+exportHandler('IsTargetActive', function()
+    return api.isActive()
 end)

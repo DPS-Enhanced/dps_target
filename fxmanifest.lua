@@ -46,6 +46,7 @@ files {
 }
 
 provide 'qtarget'
+provide 'qb-target'
 -- Every resource asks for this one by the name ox_target. It answers to that name, so none of
 -- them needs a change. Do not also run a resource that is really called ox_target.
 provide 'ox_target'
