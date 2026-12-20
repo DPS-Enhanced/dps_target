@@ -89,29 +89,43 @@ new enough. The DPS build's own number is `dps_version`.
 In stock ox_target an option's label is put on the page as markup. A label can carry a player's
 name, so a crafted name could put markup on another player's screen.
 
-Here a label is always written as plain text. An icon name and an icon colour are checked
-against a plain pattern, and anything else is dropped.
+Here a label is always written as plain text. An icon and an icon colour a script sends are
+not drawn at all.
 
 A script that used markup inside a label, for example for bold text, will show it as plain
 characters.
 
 ## Colours
 
-If [dps_lib](https://github.com/DPS-Enhanced/dps_lib) is running, the orange comes from its
-shared sheet. If it is not, the same orange is used. The look is the same either way.
+The colours are set in this resource's own `web/style.css`. They are the same values as the
+DPS look's. Nothing is read from another resource's sheet.
 
-To change the look, edit `web/style.css`. The four colours are at the top.
+To change the look, edit `web/style.css`. The colours are at the top.
 
 ## Requirements
 
-- [ox_lib](https://github.com/overextended/ox_lib)
+- [ox_lib](https://github.com/overextended/ox_lib), release 3.30.0 or newer.
+  [dps_lib](https://github.com/DPS-Enhanced/dps_lib) answers to that name.
 
-The folder is named `ox_target`, so every script that depends on it still starts. Do not run it
-beside another ox_target.
+The folder is named `dps_target`. It answers to the name `ox_target`, so every script that
+depends on it still starts. Do not run it beside another ox_target.
+
+## Settings
+
+These are ox_target's own settings, unchanged. They go in `server.cfg`.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `setr ox_target:defaultHotkey` | `LMENU` (Left Alt) | The key that brings the dot up |
+| `setr ox_target:toggleHotkey` | `0` | `1` makes the key a switch, so it does not have to be held |
+| `setr ox_target:leftClick` | `1` | The mouse button that brings up the pointer to pick a choice: `1` is left, `0` is right |
+| `setr ox_target:drawSprite` | `24` | How many zone marks are drawn at most. `0` draws none. |
+| `setr ox_target:defaults` | `1` | `0` turns off the built-in vehicle door options |
+| `setr ox_target:debug` | `0` | `1` adds ox_target's test options and outlines what is looked at |
 
 ## Install
 
-It comes with the pack. Put the folder in your resources as `ox_target` and `ensure ox_target`.
+It comes with the pack. Put the folder in your resources as `dps_target` and `ensure dps_target`.
 There is nothing to build.
 
 ## What is planned
@@ -133,4 +147,5 @@ There is nothing to build.
 ox_target is by [Overextended](https://github.com/overextended). This build keeps its licence,
 GPL-3.0. See `LICENSE`.
 
-The icon set is Font Awesome Free. Its licence is in `web/vendor/fontawesome/LICENSE.txt`.
+The font is Barlow Condensed, under the SIL Open Font License. Its licence is in
+`web/fonts/BarlowCondensed-OFL.txt`.
