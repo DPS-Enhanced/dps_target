@@ -11,7 +11,7 @@ author 'DPS Enhanced, built on ox_target by Overextended'
 -- The ox_target release this build is made from. Other resources read this number to check
 -- ox_target is new enough, so it stays. The DPS build's own number is the line under it.
 version '1.18.1'
-dps_version '1.0.0'
+dps_version '1.0.1'
 repository 'https://github.com/DPS-Enhanced/dps_target'
 description 'The DPS target eye: a small quiet dot and plain words, for FiveM for GTAV Enhanced. Built on ox_target by Overextended.'
 

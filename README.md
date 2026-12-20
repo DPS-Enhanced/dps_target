@@ -78,6 +78,10 @@ the least.
   another's function, so this file does that part. ox_target already did the same thing for
   the name `qtarget`.
 
+**One more file is changed.** In `server/main.lua` the check that asked GitHub at every start
+whether a newer ox_target is out is taken out (DPS 1.0.1). This build is updated from its own
+repository.
+
 **Every other Lua file is exactly as Overextended wrote it,** from release 1.18.1. So every
 script that adds a target option works with no change.
 
